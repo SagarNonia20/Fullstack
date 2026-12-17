@@ -1,0 +1,43 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Seller {
+  id        String   @id @default(cuid())
+  name      String
+  status    String   @default("pending")
+  offers    Offer[]
+  createdAt DateTime @default(now())
+}
+
+model Product {
+  id        String   @id @default(cuid())
+  title     String
+  department String
+  variants  Variant[]
+  offers    Offer[]
+}
+
+model Variant {
+  id        String  @id @default(cuid())
+  productId String
+  name      String
+  sku       String  @unique
+  product   Product @relation(fields: [productId], references: [id])
+}
+
+model Offer {
+  id        String  @id @default(cuid())
+  sellerId  String
+  productId String
+  pricePaise Int
+  stock     Int
+  seller    Seller  @relation(fields: [sellerId], references: [id])
+  product   Product @relation(fields: [productId], references: [id])
+  @@unique([sellerId, productId])
+}

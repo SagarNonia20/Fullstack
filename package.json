@@ -1,0 +1,21 @@
+{
+  "name": "cartnest-marketplace",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm.cmd run dev --workspace @cartnest/api & npm.cmd run dev --workspace @cartnest/buyer & npm.cmd run dev --workspace @cartnest/seller & npm.cmd run dev --workspace @cartnest/admin",
+    "start": "npm.cmd run dev",
+    "build": "npm.cmd run build --workspace @cartnest/buyer && npm.cmd run build --workspace @cartnest/seller && npm.cmd run build --workspace @cartnest/admin",
+    "test": "npm.cmd run test --workspace @cartnest/buyer --if-present && npm.cmd run test --workspace @cartnest/api --if-present",
+    "lint": "npm.cmd run lint --workspace @cartnest/buyer --if-present",
+    "prisma:generate": "npm.cmd run prisma:generate --workspace @cartnest/api",
+    "prisma:migrate": "npm.cmd run prisma:migrate --workspace @cartnest/api",
+    "seed": "npm.cmd run seed --workspace @cartnest/api"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
